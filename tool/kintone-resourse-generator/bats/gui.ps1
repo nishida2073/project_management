@@ -878,14 +878,14 @@ $settingsGroupTop = (New-SettingsTopPanel `
     ) `
     -OnSave {
         $target = Get-ComboBoxValue -SelectedItem $settingsGroupTop.Controls["GroupTarget"].SelectedItem
-        if (!$target) { return }
+        if (!$target) { throw "対象のグループを選択してください。" }
         foreach ($f in (Get-GroupSettingsTargets -GroupName $target)) { & $f.Save }
         Update-GroupSettingsFields
         Update-GroupDropdowns
     } `
     -OnReload {
         $target = Get-ComboBoxValue -SelectedItem $settingsGroupTop.Controls["GroupTarget"].SelectedItem
-        if (!$target) { return }
+        if (!$target) { throw "対象のグループを選択してください。" }
         foreach ($f in (Get-GroupSettingsTargets -GroupName $target)) { & $f.Reload }
         Update-GroupSettingsFields
     })
