@@ -1,6 +1,7 @@
 download
-log
+logs
 checked
+config
 work
 test
 *.exe
