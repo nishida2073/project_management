@@ -762,8 +762,8 @@ $multipleBatchTab = New-InputRunTab -TabPage $tabMultipleRun -GroupText "複数�
         Write-Log "==================== 複数実行 結果 ===================="
         foreach ($line in $resultLines) { Write-Log $line }
 
-        $failedCount = @($resultLines | Where-Object { $_ -match ": 失敗|: スキップ" }).Count
-        $warningCount = @($resultLines | Where-Object { $_ -match "警告" }).Count
+        $failedCount = @($resultLines | Where-Object { $_ -match ": 失敗$|: スキップ（[^）]*）$" }).Count
+        $warningCount = @($resultLines | Where-Object { $_ -match ": 警告$" }).Count
         $succsessCount = $rows.Count -$failedCount -$warningCount
         $multipleResultMessage = "終了（成功-$($succsessCount)件、警告-$($warningCount)件、失敗/スキップ-$($failedCount)件）"
         if ($failedCount -gt 0) {
