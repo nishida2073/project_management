@@ -353,6 +353,7 @@ function Export-Json {
         if (-not $classSummaries.ContainsKey($className)) {
             $classSummaries[$className] = [PSCustomObject]@{
                 クラス名          = $className
+                合計人数          = 0
                 業務日誌未提出人数     = 0
                 パルスサーベイ未提出人数 = 0
                 アラート人数        = 0
@@ -363,12 +364,13 @@ function Export-Json {
         if ($dailyResult -and $dailyResult.除外対象) {
             continue
         }
+        $summary.合計人数++
         if (-not $dailyResult.提出状況_業務日誌) { $summary.業務日誌未提出人数++ }
         if (-not $dailyResult.提出状況_パルスサーベイ) { $summary.パルスサーベイ未提出人数++ }
         if ($dailyResult.alert.理解度 -or $dailyResult.alert.人間関係 -or $dailyResult.alert.体調 -or $dailyResult.alert.連続未回答_パルスサーベイ) { $summary.アラート人数++ }
     }
 
-    $classSummaryList = @($classSummaries.Values | Sort-Object クラス名 | Select-Object クラス名, 業務日誌未提出人数, パルスサーベイ未提出人数, アラート人数)
+    $classSummaryList = @($classSummaries.Values | Sort-Object クラス名 | Select-Object クラス名, 合計人数, 業務日誌未提出人数, パルスサーベイ未提出人数, アラート人数)
     Write-Message $classSummaryList -VarName "サマリ結果" -Type "Info"
     
     $classSummaryJson = ConvertTo-Json -InputObject $classSummaryList -Depth 3
