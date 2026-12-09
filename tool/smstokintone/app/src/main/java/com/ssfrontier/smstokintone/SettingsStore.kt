@@ -21,6 +21,8 @@ object SettingsStore {
     private const val KEY_SEND_EXTRACTION_FAILED_ENABLED = "send_extraction_failed_enabled"
 
     private const val KEY_REPLY_ENABLED = "reply_enabled"
+    private const val KEY_REPLY_SUCCESS_AUTO_ENABLED = "reply_success_auto_enabled"
+    private const val KEY_REPLY_FAILED_AUTO_ENABLED = "reply_failed_auto_enabled"
     private const val KEY_REPLY_COOLDOWN_SECONDS = "reply_cooldown_seconds"
     private const val KEY_REPLY_SUCCESS_BODY = "reply_success_body"
     private const val KEY_REPLY_FAILED_BODY = "reply_failed_body"
@@ -130,6 +132,8 @@ object SettingsStore {
      * @property sendEnabled trueなら自動送信モード、falseなら手動送信モード。[KintoneUploadWorker]が参照
      * @property sendExtractionFailedEnabled 自動送信時、抽出失敗のSMS（会社名・氏名を抽出できなかったSMS）も送信するかどうか
      * @property replyEnabled 自動受信時、抽出失敗のSMSに対して[replyFailedBody]の文言で自動返信するかどうか
+     * @property replySuccessAutoEnabled [replyEnabled]が有効な場合、正常に抽出できたSMSに対しても[replySuccessBody]の文言で自動返信するかどうか
+     * @property replyFailedAutoEnabled [replyEnabled]が有効な場合、抽出できなかったSMSに対して[replyFailedBody]の文言で自動返信するかどうか
      * @property replyCooldownSeconds 同一送信元への自動返信再送信までの間隔（秒）。連投防止用クールダウン
      * @property replySuccessBody SMS検索画面で長押しした際に開く返信画面に自動入力する文言
      * @property replyFailedBody 抽出失敗のSMSへの返信時に使う文言。[replySuccessBody]の代わり
@@ -159,6 +163,8 @@ object SettingsStore {
         val sendEnabled: Boolean,
         val sendExtractionFailedEnabled: Boolean,
         val replyEnabled: Boolean,
+        val replySuccessAutoEnabled: Boolean,
+        val replyFailedAutoEnabled: Boolean,
         val replyCooldownSeconds: Int,
         val replySuccessBody: String,
         val replyFailedBody: String,
@@ -291,6 +297,8 @@ object SettingsStore {
             .putBoolean(KEY_SEND_ENABLED, config.sendEnabled)
             .putBoolean(KEY_SEND_EXTRACTION_FAILED_ENABLED, config.sendExtractionFailedEnabled)
             .putBoolean(KEY_REPLY_ENABLED, config.replyEnabled)
+            .putBoolean(KEY_REPLY_SUCCESS_AUTO_ENABLED, config.replySuccessAutoEnabled)
+            .putBoolean(KEY_REPLY_FAILED_AUTO_ENABLED, config.replyFailedAutoEnabled)
             .putInt(KEY_REPLY_COOLDOWN_SECONDS, config.replyCooldownSeconds)
             .putString(KEY_REPLY_SUCCESS_BODY, config.replySuccessBody)
             .putString(KEY_REPLY_FAILED_BODY, config.replyFailedBody)
@@ -335,6 +343,8 @@ object SettingsStore {
         sendEnabled = true,
         sendExtractionFailedEnabled = false,
         replyEnabled = false,
+        replySuccessAutoEnabled = false,
+        replyFailedAutoEnabled = true,
         replyCooldownSeconds = AppDefaults.REPLY_COOLDOWN_SECONDS,
         replySuccessBody = AppDefaults.REPLY_SUCCESS_BODY,
         replyFailedBody = AppDefaults.REPLY_FAILED_BODY,
@@ -368,6 +378,8 @@ object SettingsStore {
             sendEnabled = p.getBoolean(KEY_SEND_ENABLED, DEFAULT_CONFIG.sendEnabled),
             sendExtractionFailedEnabled = p.getBoolean(KEY_SEND_EXTRACTION_FAILED_ENABLED, DEFAULT_CONFIG.sendExtractionFailedEnabled),
             replyEnabled = p.getBoolean(KEY_REPLY_ENABLED, DEFAULT_CONFIG.replyEnabled),
+            replySuccessAutoEnabled = p.getBoolean(KEY_REPLY_SUCCESS_AUTO_ENABLED, DEFAULT_CONFIG.replySuccessAutoEnabled),
+            replyFailedAutoEnabled = p.getBoolean(KEY_REPLY_FAILED_AUTO_ENABLED, DEFAULT_CONFIG.replyFailedAutoEnabled),
             replyCooldownSeconds = p.getInt(KEY_REPLY_COOLDOWN_SECONDS, DEFAULT_CONFIG.replyCooldownSeconds),
             replySuccessBody = p.getString(KEY_REPLY_SUCCESS_BODY, DEFAULT_CONFIG.replySuccessBody) ?: DEFAULT_CONFIG.replySuccessBody,
             replyFailedBody = p.getString(KEY_REPLY_FAILED_BODY, DEFAULT_CONFIG.replyFailedBody)
@@ -407,6 +419,8 @@ object SettingsStore {
         .put("sendEnabled", config.sendEnabled)
         .put("sendExtractionFailedEnabled", config.sendExtractionFailedEnabled)
         .put("replyEnabled", config.replyEnabled)
+        .put("replySuccessAutoEnabled", config.replySuccessAutoEnabled)
+        .put("replyFailedAutoEnabled", config.replyFailedAutoEnabled)
         .put("replyCooldownSeconds", config.replyCooldownSeconds)
         .put("replySuccessBody", config.replySuccessBody)
         .put("replyFailedBody", config.replyFailedBody)
@@ -443,6 +457,8 @@ object SettingsStore {
             sendEnabled = json.optBoolean("sendEnabled", fallback.sendEnabled),
             sendExtractionFailedEnabled = json.optBoolean("sendExtractionFailedEnabled", fallback.sendExtractionFailedEnabled),
             replyEnabled = json.optBoolean("replyEnabled", fallback.replyEnabled),
+            replySuccessAutoEnabled = json.optBoolean("replySuccessAutoEnabled", fallback.replySuccessAutoEnabled),
+            replyFailedAutoEnabled = json.optBoolean("replyFailedAutoEnabled", fallback.replyFailedAutoEnabled),
             replyCooldownSeconds = json.optInt("replyCooldownSeconds", fallback.replyCooldownSeconds),
             replySuccessBody = json.optString("replySuccessBody", fallback.replySuccessBody),
             replyFailedBody = json.optString("replyFailedBody", fallback.replyFailedBody),

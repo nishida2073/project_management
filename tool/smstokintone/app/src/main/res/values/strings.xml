@@ -155,7 +155,9 @@
     <string name="label_app_settings_auto_reply_cooldown_seconds">自動返信の間隔</string>
     <string name="helper_app_settings_auto_reply_cooldown_seconds">同じ送信元には、ここで指定した時間が経過するまで自動返信を再送信しません</string>
     <string name="hint_app_settings_auto_reply_cooldown_seconds">秒</string>
-    <string name="label_app_settings_reply">返信メッセージ（自動入力）</string>
+    <string name="label_app_settings_reply">返信メッセージ</string>
+    <string name="switch_app_settings_reply_success_auto_enabled">自動返信を有効にする</string>
+    <string name="switch_app_settings_reply_failed_auto_enabled">自動返信を有効にする</string>
     <string name="label_app_settings_sms_extraction_success_reply_body">正しく抽出できた場合</string>
     <string name="hint_app_settings_sms_extraction_success_reply_body">文言</string>
     <string name="helper_app_settings_sms_extraction_success_reply_body">抽出状況が正常なSMSへの返信に使用します</string>
@@ -223,6 +225,7 @@
     <string name="message_log_send_complete_network_error">SMSの送信に失敗しました\n%1$s</string>
     <string name="message_log_send_complete_skipped_duplicate">SMSの更新をスキップしました\n（最終受信日時と本文が一致）</string>
     <string name="message_log_auto_reply">抽出状況が異常なため、SMSを返信しました</string>
+    <string name="message_log_auto_reply_success">抽出状況が正常なため、SMSを返信しました</string>
     <string name="dialog_title_log_confirm_delete_log">ログを削除しますか？</string>
     <string name="dialog_message_log_confirm_delete_log">この操作は取り消せません</string>
     <string name="dialog_title_log_extraction_result">抽出結果</string>

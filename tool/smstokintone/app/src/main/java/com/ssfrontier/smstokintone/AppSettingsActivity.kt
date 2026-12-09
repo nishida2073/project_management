@@ -233,10 +233,24 @@ class AppSettingsActivity : BaseActivity() {
         binding.rbSmsReplyModeAuto.isChecked = replyEnabled
         binding.rbSmsReplyModeManual.isChecked = !replyEnabled
         binding.tilReplyCooldownSeconds.isEnabled = replyEnabled
+        binding.swReplySuccessAutoEnabled.isChecked = config.replySuccessAutoEnabled
+        binding.swReplySuccessAutoEnabled.isEnabled = replyEnabled
+        val replySuccessAutoListener = CompoundButton.OnCheckedChangeListener { _, isChecked ->
+            SettingsStore.update(this) { it.copy(replySuccessAutoEnabled = isChecked) }
+        }
+        binding.swReplySuccessAutoEnabled.setupManaged(replySuccessAutoListener)
+        binding.swReplyFailedAutoEnabled.isChecked = config.replyFailedAutoEnabled
+        binding.swReplyFailedAutoEnabled.isEnabled = replyEnabled
+        val replyFailedAutoListener = CompoundButton.OnCheckedChangeListener { _, isChecked ->
+            SettingsStore.update(this) { it.copy(replyFailedAutoEnabled = isChecked) }
+        }
+        binding.swReplyFailedAutoEnabled.setupManaged(replyFailedAutoListener)
         val smsReplyModeListener = RadioGroup.OnCheckedChangeListener { _, checkedId ->
             val enabled = checkedId == binding.rbSmsReplyModeAuto.id
             SettingsStore.update(this) { it.copy(replyEnabled = enabled) }
             binding.tilReplyCooldownSeconds.isEnabled = enabled
+            binding.swReplySuccessAutoEnabled.isEnabled = enabled
+            binding.swReplyFailedAutoEnabled.isEnabled = enabled
         }
         binding.rgSmsReplyMode.setupManaged(smsReplyModeListener)
 

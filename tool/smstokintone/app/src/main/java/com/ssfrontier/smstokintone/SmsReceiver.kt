@@ -105,10 +105,19 @@ class SmsReceiver : BroadcastReceiver() {
                     isContinuation = resolution.isContinuation
                 )
 
-                if (config.replyEnabled && sender.isNotBlank() && smsParts.isExtractionFailed()) {
+                val isExtractionFailed = smsParts.isExtractionFailed()
+                val hasAllParts = smsParts.companyName.isNotBlank() && smsParts.userName.isNotBlank() && smsParts.body.isNotBlank()
+                val isExtractionSucceeded = (smsParts.extractionPerformed || resolution.isContinuation) && hasAllParts
+                val autoReplyBody = when {
+                    !config.replyEnabled || sender.isBlank() -> null
+                    isExtractionFailed && config.replyFailedAutoEnabled -> config.replyFailedBody
+                    isExtractionSucceeded && config.replySuccessAutoEnabled -> config.replySuccessBody
+                    else -> null
+                }
+                if (autoReplyBody != null) {
                     val now = System.currentTimeMillis()
                     if (AutoReplyThrottle.shouldSend(context, sender, config.replyCooldownSeconds, now)) {
-                        if (sendAutoReply(context, sender, config.replyFailedBody)) {
+                        if (sendAutoReply(context, sender, autoReplyBody)) {
                             SmsLogStore.add(
                                 context,
                                 type = SmsLogStore.EntryType.AUTO_REPLY,
@@ -116,11 +125,13 @@ class SmsReceiver : BroadcastReceiver() {
                                 sender = sender,
                                 body = body,
                                 success = true,
-                                message = context.getString(R.string.message_log_auto_reply),
+                                message = context.getString(
+                                    if (isExtractionFailed) R.string.message_log_auto_reply else R.string.message_log_auto_reply_success
+                                ),
                                 sendTargetName = sendTargetName,
                                 smsParts = smsParts,
                                 companyNameConverted = companyNameConverted,
-                                replyBody = config.replyFailedBody,
+                                replyBody = autoReplyBody,
                                 isContinuation = resolution.isContinuation
                             )
                         }

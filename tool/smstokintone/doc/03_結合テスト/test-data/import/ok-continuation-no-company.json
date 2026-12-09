@@ -3,6 +3,8 @@
     "themeMode": "LIGHT",
     "sendEnabled": true,
     "replyEnabled": false,
+    "replySuccessAutoEnabled": false,
+    "replyFailedAutoEnabled": true,
     "extractionCompanyNameEnabled": false,
     "extractionCompanyNameAutoConversionEnabled": true,
     "continuationEnabled": true

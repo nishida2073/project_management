@@ -41,6 +41,8 @@
 | `sendEnabled` | 自動送信が有効か無効か | `true` / `false`<br><br>例）`true` |
 | `sendExtractionFailedEnabled` | 自動送信時、抽出失敗のSMS（会社名・氏名を抽出できなかったSMS）も送信するか | `true` / `false`<br><br>例）`true` |
 | `replyEnabled` | 自動返信が有効か無効か | `true` / `false`<br><br>例）`false` |
+| `replySuccessAutoEnabled` | 正しく抽出できたSMSにも「正しく抽出できた場合」の文言で自動返信するか（`replyEnabled`が`true`の場合のみ有効） | `true` / `false`<br><br>例）`false` |
+| `replyFailedAutoEnabled` | 正しく抽出できなかったSMSに「正しく抽出できなかった場合」の文言で自動返信するか（`replyEnabled`が`true`の場合のみ有効） | `true` / `false`<br><br>例）`true` |
 | `replyCooldownSeconds` | 同一送信元への自動返信を再送信するまでの間隔 | 整数（秒）<br><br>例）`10` |
 | `replySuccessBody` | SMS検索画面で長押しした際に開く返信画面へ自動入力する文言 | 文字列<br><br>例）`"NTTデータユニバーシティ\n運営事務局です。\n"` |
 | `replyFailedBody` | 抽出失敗のSMSへの返信時に使う文言 | 文字列<br><br>例）`"…（記入例）…\nここに内容を入力"` |
@@ -132,6 +134,8 @@
     "sendEnabled": true,
     "sendExtractionFailedEnabled": true,
     "replyEnabled": false,
+    "replySuccessAutoEnabled": false,
+    "replyFailedAutoEnabled": true,
     "replyCooldownSeconds": 10,
     "replySuccessBody": "NTTデータユニバーシティ\n運営事務局です。\n",
     "replyFailedBody": "…（記入例）…\nここに内容を入力",

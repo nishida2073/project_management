@@ -143,6 +143,35 @@ appId: jp.co.nttdata_univ.smstokintone
       ID: etReplyCooldownSeconds
       INDEX: 0
       TEXT: "${REPLY_COOLDOWN_SECONDS}"
+# 返信モードが手動のため、自動返信のスイッチは押せない（既定値は、正しく抽出できた場合：オフ、正しく抽出できなかった場合：オン）
+- runFlow:
+    file: common/scroll-down-by-id.yaml
+    env:
+      ID: swReplySuccessAutoEnabled
+- runFlow:
+    file: common/assert-unchecked-by-id.yaml
+    env:
+      ID: swReplySuccessAutoEnabled
+      INDEX: 0
+- runFlow:
+    file: common/assert-disabled-by-id.yaml
+    env:
+      ID: swReplySuccessAutoEnabled
+      INDEX: 0
+- runFlow:
+    file: common/scroll-down-by-id.yaml
+    env:
+      ID: swReplyFailedAutoEnabled
+- runFlow:
+    file: common/assert-checked-by-id.yaml
+    env:
+      ID: swReplyFailedAutoEnabled
+      INDEX: 0
+- runFlow:
+    file: common/assert-disabled-by-id.yaml
+    env:
+      ID: swReplyFailedAutoEnabled
+      INDEX: 0
 - runFlow:
     file: common/scroll-down-by-id.yaml
     env:

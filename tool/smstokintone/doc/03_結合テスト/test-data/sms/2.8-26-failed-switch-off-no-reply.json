@@ -1,0 +1,8 @@
+[
+  {
+    "address": "0312345806",
+    "body": "body-only-failed",
+    "receive": true,
+    "delayed": true
+  }
+]

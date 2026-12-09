@@ -1,0 +1,32 @@
+# 2.3 アプリの設定: 返信モードを自動にすると、「正しく抽出できなかった場合」は有効、「正しく抽出できた場合」は無効の既定値が表示される（テスト仕様書の 2.3 の 32 に対応）
+appId: jp.co.nttdata_univ.smstokintone
+---
+# 前提（フローで設定）: SMSの返信モードを自動に切り替える（2.3 の 4 と同じ手順）
+- runFlow: setup/setup-import-environment.yaml
+- launchApp
+- tapOn: "アプリの設定"
+- runFlow:
+    file: common/scroll-down-and-tap-by-id.yaml
+    env:
+      ID: rbSmsReplyModeAuto
+      INDEX: 0
+- takeScreenshot: 2.3-32-reply-auto-switches-default-01
+- runFlow:
+    file: common/scroll-down-by-id.yaml
+    env:
+      ID: swReplyFailedAutoEnabled
+- runFlow:
+    file: common/assert-checked-by-id.yaml
+    env:
+      ID: swReplyFailedAutoEnabled
+      INDEX: 0
+- runFlow:
+    file: common/scroll-down-by-id.yaml
+    env:
+      ID: swReplySuccessAutoEnabled
+- runFlow:
+    file: common/assert-unchecked-by-id.yaml
+    env:
+      ID: swReplySuccessAutoEnabled
+      INDEX: 0
+- takeScreenshot: 2.3-32-reply-auto-switches-default-02

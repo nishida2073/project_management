@@ -809,6 +809,15 @@
                             android:textSize="14sp"
                             android:textColor="?attr/colorOnSurface" />
 
+                        <com.google.android.material.switchmaterial.SwitchMaterial
+                            android:id="@+id/swReplySuccessAutoEnabled"
+                            style="@style/AppSwitch"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="16dp"
+                            android:layout_marginBottom="4dp"
+                            android:checked="false"
+                            android:text="@string/switch_app_settings_reply_success_auto_enabled" />
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
@@ -859,6 +868,16 @@
                             android:text="@string/label_app_settings_sms_extraction_failed_reply_body"
                             android:textSize="14sp"
                             android:textColor="?attr/colorOnSurface" />
+
+                        <com.google.android.material.switchmaterial.SwitchMaterial
+                            android:id="@+id/swReplyFailedAutoEnabled"
+                            style="@style/AppSwitch"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="16dp"
+                            android:layout_marginBottom="4dp"
+                            android:checked="true"
+                            android:text="@string/switch_app_settings_reply_failed_auto_enabled" />
 
                         <LinearLayout
                             android:layout_width="match_parent"

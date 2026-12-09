@@ -4,6 +4,8 @@
     "sendEnabled": true,
     "sendExtractionFailedEnabled": false,
     "replyEnabled": false,
+    "replySuccessAutoEnabled": false,
+    "replyFailedAutoEnabled": true,
     "replyCooldownSeconds": 10,
     "replySuccessBody": "NTTデータユニバーシティ\n運営事務局です。\n",
     "replyFailedBody": "NTTデータユニバーシティ\n運営事務局です。\n\n下記の形式でご記入のうえ、\n再度SMSのご送信をお願いします。\n\n（記入例）\nNTTデータ〇〇〇\nユニバ太郎\n\nここに内容を入力",
