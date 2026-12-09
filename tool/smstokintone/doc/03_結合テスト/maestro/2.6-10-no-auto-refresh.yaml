@@ -38,3 +38,4 @@ appId: jp.co.nttdata_univ.smstokintone
       INDEX: 0
 - assertVisible:
     text: '(?s).*\[受信完了\].*'
+- takeScreenshot: 2.6-10-no-auto-refresh-03

@@ -40,6 +40,11 @@ appId: jp.co.nttdata_univ.smstokintone
       ID: btnDeleteFixedConversion
       INDEX: 0
 - runFlow:
+    file: common/assert-not-visible-by-id.yaml
+    env:
+      ID: btnDeleteFixedConversion
+      INDEX: 1
+- runFlow:
     file: common/scroll-down-and-tap-by-id.yaml
     env:
       ID: etFixConversionBefore

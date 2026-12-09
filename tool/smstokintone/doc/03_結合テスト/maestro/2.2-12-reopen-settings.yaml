@@ -67,6 +67,7 @@ appId: jp.co.nttdata_univ.smstokintone
     file: common/input-password-by-id.yaml
     env:
       ID: etLoginPassword
+      INDEX: 0
       VALUE: "${LOGIN_PASSWORD}"
 - runFlow:
     file: common/scroll-down-by-id.yaml

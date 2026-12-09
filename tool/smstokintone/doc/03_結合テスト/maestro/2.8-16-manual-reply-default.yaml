@@ -16,7 +16,7 @@ appId: jp.co.nttdata_univ.smstokintone
 - runFlow:
     file: common/assert-visible-by-text.yaml
     env:
-      TEXT: "(?s).*SMSの送信先が存在しません.*"
+      TEXT: '(?s).*\[失敗\]SMSの送信先が存在しません.*'
 - runFlow:
     file: common/wait-seconds.yaml
     env:

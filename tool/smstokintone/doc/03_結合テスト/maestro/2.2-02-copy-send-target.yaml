@@ -99,6 +99,10 @@ appId: jp.co.nttdata_univ.smstokintone
       INDEX: 0
       TEXT: "${COPY_FIELD_HISTORY}"
 - runFlow:
+    file: common/scroll-down-by-id.yaml
+    env:
+      ID: rbUpdateToleranceModeSameDate
+- runFlow:
     file: common/assert-checked-by-id.yaml
     env:
       ID: rbUpdateToleranceModeSameDate

@@ -16,6 +16,6 @@ appId: jp.co.nttdata_univ.smstokintone
 - runFlow:
     file: common/assert-visible-by-text.yaml
     env:
-      TEXT: "(?s).*SMSの送信先が存在しません.*"
+      TEXT: '(?s).*\[失敗\]SMSの送信先が存在しません.*'
 - assertNotVisible: "(?s).*SMSの(登録|更新)に成功しました.*"
 - takeScreenshot: 2.8-08-receive-no-matching-target-02

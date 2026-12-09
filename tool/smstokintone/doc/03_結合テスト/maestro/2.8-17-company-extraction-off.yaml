@@ -4,6 +4,7 @@ appId: jp.co.nttdata_univ.smstokintone
 # 前提（フローで設定）: 会社名の抽出を無効にする
 # 外部条件: 別端末から SMS を送る。送信元 0312345803、本文は 1 行目「test-company」、2 行目「test-taro」、3 行目「body-test」。待ち時間（下の extendedWaitUntil）に送る
 # 注: 会社名の抽出が無効のとき、送信先はすべて（この JSON では 1 件）を対象にする。仕様書の期待値は送信完了（SettingsStore.resolveSendTargets）
+# 注: 会社名の抽出が無効のとき、本文の 1 行目は氏名になる（画面設計の「会社名の抽出」）。氏名の値は仕様に書かれていないため確認せず、会社名が空であることだけを確かめる
 - runFlow: setup/setup-import-environment.yaml
 - launchApp
 - tapOn: "アプリの設定"
@@ -31,4 +32,8 @@ appId: jp.co.nttdata_univ.smstokintone
     visible: "(?s).*SMSの(登録|更新)に成功しました.*"
     timeout: 180000
 - assertVisible: "(?s).*test-send-target-1.*"
+- longPressOn:
+    text: '(?s).*SMSの(登録|更新)に成功しました.*'
+    index: 0
+- assertVisible: '(?s).*会社名：\n氏名：.*'
 - takeScreenshot: 2.8-17-company-extraction-off-02

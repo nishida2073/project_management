@@ -52,4 +52,8 @@ appId: jp.co.nttdata_univ.smstokintone
     file: common/assert-visible-by-text.yaml
     env:
       TEXT: "設定を保存"
+- runFlow:
+    file: common/assert-visible-by-text.yaml
+    env:
+      TEXT: "引継ぎ内容の設定"
 - takeScreenshot: 2.3-13-continuation-edit-open-04

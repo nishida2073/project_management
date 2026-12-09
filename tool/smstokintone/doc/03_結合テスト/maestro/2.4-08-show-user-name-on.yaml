@@ -29,10 +29,8 @@ appId: jp.co.nttdata_univ.smstokintone
     env:
       ID: swContinuationShowUserNameEnabled
       INDEX: 0
-- runFlow:
-    file: common/scroll-up-by-id.yaml
-    env:
-      ID: btnEditContinuationInfo
+- pressKey: Back
+- tapOn: "アプリの設定"
 - runFlow:
     file: common/scroll-down-and-tap-by-id.yaml
     env:

@@ -20,5 +20,5 @@ appId: jp.co.nttdata_univ.smstokintone
     file: common/wait-seconds.yaml
     env:
       WAIT_SECONDS: 15
-- assertNotVisible: "(?s).*抽出状況が異常なため、SMSを返信しました.*"
+- assertNotVisible: "(?s).*抽出状況が正常なため、SMSを返信しました.*"
 - takeScreenshot: 2.8-18-auto-reply-extraction-success-02
