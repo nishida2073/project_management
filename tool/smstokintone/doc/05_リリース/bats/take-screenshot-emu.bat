@@ -6,7 +6,7 @@ set "MAESTRO=%USERPROFILE%\.maestro\bin\maestro.bat"
 for /f %%t in ('powershell -NoProfile -Command "Get-Date -Format yyyyMMdd-HHmmss"') do set "TS=%%t"
 set "FLOW=%TEMP%\now-%TS%.yaml"
 set "OUT=%TEMP%\now-%TS%-out"
-set "DEST=%~dp0..\current-state"
+set "DEST=%~dp0..\current-emu"
 if not exist "%DEST%" mkdir "%DEST%"
 > "%FLOW%" echo appId: jp.co.nttdata_univ.smstokintone
 >> "%FLOW%" echo ---

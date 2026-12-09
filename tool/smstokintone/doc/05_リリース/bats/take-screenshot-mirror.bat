@@ -7,10 +7,8 @@ cd /d "%~dp0"
 rem 使い方: take_screenshot.bat [出力先ディレクトリ] [IPアドレス:ポート | 端末のシリアル番号]
 rem 第2引数が「IPアドレス:ポート」の形式なら adb connect で接続してから端末を自動選択する。
 rem 初回のペア設定（ペア設定コードの入力）はワイヤレスデバッグの画面を見ながら別途 adb pair で行う必要がある。
-rem 出力先ディレクトリの決定 (優先順位: 第1引数 > 環境変数 SCREENSHOT_OUTPUT_DIR > docs\screenshots)
 set "OUT_DIR=%~1"
-if not defined OUT_DIR set "OUT_DIR=%SCREENSHOT_OUTPUT_DIR%"
-if not defined OUT_DIR set "OUT_DIR=%~dp0tmp"
+if not defined OUT_DIR set "OUT_DIR=%~dp0..\current-mirror"
 if "%OUT_DIR:~-1%"=="\" set "OUT_DIR=%OUT_DIR:~0,-1%"
 
 echo ============================================
