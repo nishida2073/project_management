@@ -6,7 +6,7 @@ allowed-tools: PowerShell, Read, Edit, Grep, Glob
 
 ## 目的
 
-`doc` 配下の文書と、アプリのソース（製造）のずれを確認し、文書のずれを直します。ソースのずれは直さず報告します。引数 `$ARGUMENTS` があれば、そのカテゴリまたは文書だけを確認します。引数がなければ、下の順で全体を確認します。
+`doc` 配下の文書と、アプリのソース（製造）のずれを確認し、文書のずれを直します。ソースのずれは直さず報告します。引数 `$ARGUMENTS` があれば、そのカテゴリまたは文書だけを確認します。
 
 ## 確認の順番
 
@@ -17,8 +17,8 @@ allowed-tools: PowerShell, Read, Edit, Grep, Glob
 | 1 | 用語集 | `doc\用語.md` | - |
 | 2 | 設計 | `doc\02_設計\` の `機能.md`、`アーキテクチャ設計.md`、`処理フロー.md`、`画面設計.md`、`データ設計.md` | - |
 | 3 | 製造 | 下の「製造の対象」 | `app\build\`、`.gradle\`、`gradle\`、`gradle.properties`、`settings.gradle.kts`、`s2k.apk`、`s2k.zip`、`local.properties`、`doc\99_その他\` |
-| 4 | 結合テスト | `doc\03_結合テスト\` の `テスト仕様書.md`、`maestro\*.yaml`、`test-data\vars\*.json`、`test-data\sms\*.json`、`test-data\setup\*.json`、`test-data\import\*.json`、`bats\` | `エビデンス\`、`テスト仕様書.xlsx`、`bats\avd\`（環境固有の AVD の資材） |
-| 5 | 受け入れテスト | `doc\04_受け入れテスト\` の `テスト仕様書.md`、`環境構築手順書.md`、`bats\`（存在の確認のみ） | - |
+| 4 | 結合テスト | `doc\03_結合テスト\` の `テスト仕様書.md`、`maestro\*.yaml`、`test-data\vars\*.json`、`test-data\sms\*.json`、`test-data\setup\*.json`、`test-data\import\*.json`、`bats\` | `エビデンス\`、`bats\avd\`（環境固有の AVD の資材） |
+| 5 | 受け入れテスト | `doc\04_受け入れテスト\` の `テスト仕様書.md`、`環境構築手順書.md`、`bats\`（存在のみ） | - |
 | 6 | リリース | `doc\05_リリース\` の `インポート・エクスポートファイルの仕様書.md`、`操作マニュアル.md`、`リリース手順書.md`、`bats\`（存在のみ）、`screenshots\`（存在のみ） | - |
 
 ### 製造の対象（この順で読む）
@@ -34,11 +34,11 @@ allowed-tools: PowerShell, Read, Edit, Grep, Glob
 ## 実行条件
 
 - 作業フォルダは `.claude` の親フォルダ（`.`）です。
-- 確認は Grep、Glob、Read で行います。文字コードと改行の確認は PowerShell で行います。書き換えは Edit で行い、既存ファイルを Write で全文書き直しないでください（BOM と CRLF が消えるため）。
+- 確認は Grep、Glob、Read で行います。文字コードと改行の確認は PowerShell で行います。
 - 実機、エミュレーター、maestro、ADB は使わないでください。`build_apk.bat` と `install_apk.bat` は実行せず、読むだけにします。
 - ソース（`app\` 配下）は直さないでください。ソースのずれは報告だけにします。
 - ツールや bat で生成されるものは、ずれの確認も報告の対象もしません。`テスト仕様書.xlsx`（`doc\03_結合テスト\bats\spec-to-excel.bat` で作る）、`ドキュメント` フォルダ、`pdf変換` フォルダなどです。`テスト仕様書.xlsx` は、実施結果の記入がある可能性があるため再生成もしません。
-- 直したファイルのエンコーディングと改行は、元のファイルのとおりに保ちます（md は UTF-8、bat は CP932（Shift_JIS））。
+- 書き換えは Edit で行います。直したファイルのエンコーディングと改行は、元のファイルのとおりに保ちます（md は UTF-8、bat は CP932（Shift_JIS））。Write で既存ファイルを全文書き直すと BOM と CRLF が消えるため、使いません。
 
 ## 正とする情報源
 
@@ -59,7 +59,7 @@ allowed-tools: PowerShell, Read, Edit, Grep, Glob
 | 使う言葉 | 使わない言葉（本文で） |
 |---|---|
 | 返信メッセージ | 定型文、文面、返信の文面 |
-| 抽出状況が正常な SMS / 抽出状況が異常な SMS | 抽出できた SMS / 抽出できなかった SMS、抽出できないSMS |
+| 抽出状況が正常な SMS / 抽出状況が異常な SMS | 抽出できた SMS / 抽出できなかった SMS、抽出できない SMS |
 | 返信画面 | 返信の画面 |
 | 返信内容（ログの、送った返信の本文を指すとき） | 返信の本文 |
 | 抽出結果（抽出方法と結果のダイアログを指すとき） | 抽出の結果 |
@@ -76,7 +76,7 @@ allowed-tools: PowerShell, Read, Edit, Grep, Glob
 
 ### 1. 用語集
 
-- 定義が実装と一致するか。再試行の回数は `AppConstants.KINTONE_UPLOAD_MAX_RETRY_ATTEMPTS`、重複の判定は `KintoneApi`、初期値は `AppDefaults` と、`SettingsStore` 内の `DEFAULT_CONFIG`（private）。
+- 定義が実装と一致するか。再試行の回数は `AppConstants.KINTONE_UPLOAD_MAX_RETRY_ATTEMPTS`、重複の判定は `KintoneApi`、初期値は `AppDefaults` と `DEFAULT_CONFIG`。
 - 画面の文字（ラベル、アイコン、見出し）が `strings.xml` と一致するか。
 - 同じ概念に二つの名前がないか。
 - 用語集にない言葉が本文で繰り返し使われていないか（`doc` 全体を検索して数える）。あれば用語集に追加します。
@@ -84,11 +84,10 @@ allowed-tools: PowerShell, Read, Edit, Grep, Glob
 
 ### 2. 設計
 
-- 既定値が、`SettingsStore` 内の `DEFAULT_CONFIG`（private。SettingsStore.kt から確認する）と `AppDefaults` と一致するか。
+- 既定値が、`DEFAULT_CONFIG` と `AppDefaults` と一致するか。
 - 画面の項目の並びが `activity_app_settings.xml` の表示順と一致するか。
 - 処理フローの判定（抽出の成否、引継ぎ、スイッチ、返信モード、間隔、再試行）が `SmsReceiver`、`KintoneUploadWorker`、`KintoneApi` と一致するか。mermaid 図の分岐も本文と一致するか。
 - データ設計のキーが `SettingsStore` の `KEY_*` と一致するか。
-- 対応バージョン（Android の最小版）が `build.gradle.kts` と一致するか。ディレクトリ構成と bat の名前が、実際のフォルダとルートのファイル（`build_apk.bat`、`install_apk.bat`、`mirror_device.bat`）と一致するか。
 - 文書中の節番号の参照先が存在するか。
 
 ### 3. 製造
@@ -96,10 +95,8 @@ allowed-tools: PowerShell, Read, Edit, Grep, Glob
 ソースは読むだけです。文書とソースのずれは、文書が古いのか、ソースが仕様から外れているのかを区別して報告します。文書が古い場合は文書を直し、ソースが外れている場合は報告のみにします。
 
 - 最小 SDK（`minSdk`）が、設計の「Android 8.0 以上」（`minSdk = 26`）と一致するか。APK 名（`s2k.apk`）がリリース手順書と一致するか。
-- AndroidManifest の権限（SMS の受信、読み取り、送信、インターネット、ネットワーク状態）が、アーキテクチャ設計と環境構築手順書と一致するか。
+- AndroidManifest の権限（SMS の受信、読み取り、送信、インターネット、ネットワーク状態）が、アーキテクチャ設計（2 章）、機能（権限の確認）、リリース手順書、操作マニュアルと一致するか。
 - AI（Gemini Nano、genai ライブラリ）の利用は Android 12 以上（AndroidManifest のコメントに minSdk 31 が必要と記載）。設計、操作マニュアル、用語集の AI の対応 OS の記述と一致するか。
-- 既定値、キー、定数が、設計（機能、画面設計、データ設計）と用語集の数値と一致するか。
-- 処理の判定（返信対象、AI の利用条件、重複、再試行の回数と間隔）が、処理フローと用語集と一致するか。
 - 画面の並びとラベルが、画面設計と操作マニュアルの項目名と一致するか。
 - bat の名前と内容（ビルドの版、出力先）が、リリース手順書とアーキテクチャ設計のディレクトリ構成と一致するか。
 - `kintone-app\` の資料のファイル名が、アーキテクチャ設計の説明と一致するか。
@@ -139,6 +136,18 @@ allowed-tools: PowerShell, Read, Edit, Grep, Glob
 - リリース手順書の手順（bat の名前、実行の順序、フォルダの名前）が、実際の `bats` とフォルダと一致するか。
 - 操作マニュアルの画像（`screenshots`）の参照先が存在するか。
 
+## ルールへの準拠
+
+各文書が、次のルールに従っているかを確認します。ルールのパスは、`doc` からの相対パス（`..\rules\`）で書きます。
+
+- すべての md: `..\rules\共通ルール.md`
+- 設計（`doc\02_設計\`）: `..\rules\02_設計\設計ルール.md`、および文書ごとのルール（`機能ルール.md`、`アーキテクチャ設計ルール.md`、`データ設計ルール.md`、`処理フロールール.md`、`画面設計ルール.md`）
+- 結合テスト（`doc\03_結合テスト\`）: `..\rules\03_結合テスト\テスト仕様書ルール.md`、`Maestroフローファイルルール.md`
+- 受け入れテスト（`doc\04_受け入れテスト\`）: `..\rules\04_受け入れテスト\テスト仕様書ルール.md`、`構築手順書ルール.md`
+- リリース（`doc\05_リリース\`）: `..\rules\05_リリース\操作マニュアルルール.md`、`ファイルの仕様書ルール.md`、`リリース手順書ルール.md`
+
+ルールには、このプロジェクトに当てはまらない記述（bats、clients、track、kintone など、ほかのツールを前提にしたもの）があります。当てはまる部分だけを確認し、当てはまらない部分は、確認の対象外として報告に書きます。報告には、違反したルールの名前と、その節の見出しを書きます。
+
 ## 手順
 
 1. 範囲（引数）を確かめます。引数がなければ、カテゴリ 1 から 6 の順に全体を確認します。
@@ -166,9 +175,8 @@ allowed-tools: PowerShell, Read, Edit, Grep, Glob
 - ファイル名: `audit_yyyyMMdd_HHmmss.csv`（実行日時）
 - 形式: UTF-8（BOM 付き）。列は No、区分、ファイル名、行、内容、提案する修正、状態の順
 - 区分: 用語集、設計、製造、結合テスト、受け入れテスト、リリース のいずれか
-- 状態: 修正済み、未修正（番号待ち）、確認済み、未確認 のいずれか
+- 状態: 修正済み、未修正（番号待ち）、未修正（ソースのため報告のみ）、対応しない（そのまま）、確認済み、未確認 のいずれか
 
 ## 注意
 
 - 実施結果の欄（テスト仕様書の最後の列）とエビデンスの内容は変更しません。
-- 固定の項目名は変更しません。

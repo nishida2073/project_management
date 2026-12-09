@@ -1,6 +1,6 @@
 # AVD の書き出しと読み込み
 
-smstokintone の結合テストで使う Android Virtual Device（AVD）の設定を、別の PC に移すためのバッチです。AVD のディスクの中身（`userdata` とスナップショット）は移しません。移動先では空の状態で AVD を作り直します。
+本ツールの結合テストで使う Android Virtual Device（AVD）の設定を、別の PC に移すためのバッチです。AVD のディスクの中身（`userdata` とスナップショット）は移しません。移動先では空の状態で AVD を作り直します。
 
 ## ファイル
 
