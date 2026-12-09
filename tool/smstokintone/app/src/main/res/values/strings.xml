@@ -80,10 +80,10 @@
     <string name="label_send_target_settings_update_tolerance_condition">統合条件</string>
     <string name="rb_send_target_settings_update_tolerance_mode_same_date">同一日付</string>
     <string name="rb_send_target_settings_update_tolerance_mode_hours">時間</string>
-    <string name="helper_send_target_settings_update_tolerance_condition">同一日付は日付が同じ場合、時間は指定した時間以内の場合に既存データを更新します</string>
+    <string name="helper_send_target_settings_update_tolerance_condition">同一日付: 新しい SMS と受信日が同じ日で、同じ送信元の既存データに追記します\n時間: 受信日時の前後、指定した時間以内の同じ送信元の既存データに追記します</string>
     <string name="label_send_target_settings_update_tolerance_hours">統合範囲</string>
     <string name="hint_send_target_settings_update_tolerance_hours">±時間</string>
-    <string name="helper_send_target_settings_update_tolerance_hours">指定した時間以内に同じ送信元から再度受信した場合は、既存のデータを更新します</string>
+    <string name="helper_send_target_settings_update_tolerance_hours">受信日時の前後、この時間以内の同じ送信元の既存データに追記します</string>
     <string name="dialog_title_send_target_settings_validation_error">入力エラー</string>
     <string name="dialog_message_send_target_settings_validation_error">%1$s\n\n送信先名・サブドメイン・認証情報・アプリID・フィールドコードは必須です</string>
     <string name="dialog_message_send_target_settings_validation_error_duplicate_name">送信先名が重複しています\n%1$s</string>
