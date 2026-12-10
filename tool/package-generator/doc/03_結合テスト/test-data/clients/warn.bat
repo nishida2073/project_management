@@ -5,7 +5,7 @@ set "GenerateOutputPath=%BASE_PATH%generated\warn"
 set "GenerateSheetsInclude="
 set "GenerateSheetsExclude="
 
-set "KintoneSubdomain=dyrskx8ex42r"
+set "KintoneSubdomain=f3fckor0y4vh"
 set "KintoneLoginName=user01"
 set "KintonePassword=abcd1234"
 set "KintoneBaseUrl=https://%KintoneSubdomain%.cybozu.com"
