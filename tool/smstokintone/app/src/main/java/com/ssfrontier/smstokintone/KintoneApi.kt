@@ -23,7 +23,6 @@ import java.util.TimeZone
  */
 object KintoneApi {
 
-    /** [Log] 出力用のタグ。 */
     private const val TAG = "KintoneApi"
     /** [mergeBody] で複数エントリを区切る文字列。 */
     private const val ENTRY_SEPARATOR = "------------------------------"
@@ -61,7 +60,6 @@ object KintoneApi {
     )
 
     /**
-     * [findExistingRecord] の結果バリアント。
      * 検索失敗 [SearchFailed] を未検出 [NotFound] と区別することで、
      * エラーを新規登録扱いにして重複登録を防止。
      */

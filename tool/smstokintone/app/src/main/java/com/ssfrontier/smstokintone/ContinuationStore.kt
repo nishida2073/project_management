@@ -76,7 +76,6 @@ object ContinuationStore {
     /**
      * 正規化済みの送信元キー[senderKey]に対応するデータを[entry]で上書き保存する。
      * [update]と異なり、[senderKey]は呼び出し側で既に正規化済みであることを前提とする。
-     * 引継ぎ内容の編集画面（[ContinuationInfoSettingsActivity]）専用。
      *
      * @param context アプリケーションコンテキスト
      * @param senderKey 正規化済みの送信元キー
@@ -90,7 +89,6 @@ object ContinuationStore {
 
     /**
      * 正規化済みの送信元キー[senderKey]のデータを削除する。
-     * 引継ぎ内容の編集画面（[ContinuationInfoSettingsActivity]）専用。
      *
      * @param context アプリケーションコンテキスト
      * @param senderKey 正規化済みの送信元キー
@@ -129,7 +127,6 @@ object ContinuationStore {
     /**
      * [sender]の最新抽出結果を返す。該当なしはnull。
      * [sameDayOnly]がtrueの場合、[timestampMillis]と暦日が異なるデータは対象外とする。
-     * 継続SMS引継ぎ有効判定（[SettingsStore.ContinuationScope]）で使用。
      *
      * @param context アプリケーションコンテキスト
      * @param sender 送信元アドレス（電話番号など）
@@ -146,7 +143,6 @@ object ContinuationStore {
     /**
      * [entries]（正規化済みの送信元キーをキーとするマップ）で引継ぎ内容をマージする。
      * ファイルに含まれる送信元のエントリだけが更新され、含まれない既存の送信元は保持される。
-     * 設定のインポート画面（[SettingsImportExportActivity]）専用。
      *
      * @param context アプリケーションコンテキスト
      * @param entries インポート対象の引継ぎ内容マップ

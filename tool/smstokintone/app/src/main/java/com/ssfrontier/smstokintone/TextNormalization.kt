@@ -28,7 +28,6 @@ object TextNormalization {
 
     /**
      * 文字列を統一形式に正規化する。英字は半角大文字、数字は半角、それ以外（かな・記号・空白など）は全角に統一。
-     * 会社名の統一変換に使用する（[SettingsStore.Config.companyNameAutoConversionEnabled]）。
      *
      * @param text 正規化対象の文字列
      * @return 統一形式に正規化済みの文字列

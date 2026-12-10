@@ -33,7 +33,6 @@ class AppSettingsActivity : BaseActivity() {
 
     /**
      * 「送信先」スピナー選択位置と対応する送信先リスト。
-     * [SettingsStore.sendTargetFilterOptions] の並び順に対応。
      */
     private var searchSendTargetFilterNames: List<String?> = emptyList()
 

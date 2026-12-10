@@ -54,7 +54,7 @@ object SettingsStore {
     private const val KEY_SEND_TARGETS = "send_targets"
 
     /**
-     * 既存レコード判定時の日時許容範囲の定義方法。[KintoneApi.findExistingRecord] で使用。
+     * 既存レコード判定時の日時許容範囲の定義方法。
      *
      * [SAME_DATE]: 最終受信日時が端末の暦日で同じ既存レコードを対象。
      * [HOURS]: [SendTarget.updateToleranceHours] で指定した時間以内の既存レコードを対象。
@@ -265,7 +265,7 @@ object SettingsStore {
 
         /** [newEmpty]を提供するコンパニオンオブジェクト */
         companion object {
-            /** 送信先を新規追加する際の初期値。フィールドコード等の既定値は[AppDefaults]を参照 */
+            /** 送信先を新規追加する際の初期値。 */
             fun newEmpty(): SendTarget = SendTarget(
                 id = UUID.randomUUID().toString(),
                 sendTargetName = "",

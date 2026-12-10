@@ -181,7 +181,7 @@ object SmsPartsGenerator {
         }
 
         if (contentLines.size < 2) {
-            return SmsParts(body = normalized, extractionPerformed = false)
+            return SmsParts(body = normalized, extractionPerformed = true)
         }
         return SmsParts(
             companyName = "",

@@ -48,6 +48,7 @@ allowed-tools: PowerShell, Read, Edit, Grep, Glob
 5. 画面: `AppSettingsActivity`、`app\src\main\res\layout\activity_app_settings.xml`、`app\src\main\res\values\strings.xml`、その他の `*Activity` と `res\layout\*.xml`。
 6. 手順の bat: `build_apk.bat`、`install_apk.bat`、`mirror_device.bat`（読むだけ）。
 7. `kintone-app\`（kintone の資料。ファイル名の確認のみ）。
+8. 作業の手順（コマンド）: `.claude\commands\` の `audit.md`、`copy-output-all.md`、`run-tests.md`、`show-tests-result.md`。手順に書いたファイル名、フォルダ名、コマンドが実在するかを読んで確認します（コマンドは実行しない）。
 
 ## 4. 正とする情報源
 
@@ -115,6 +116,8 @@ allowed-tools: PowerShell, Read, Edit, Grep, Glob
 - 画面の並びとラベルが、画面設計と操作マニュアルの項目名と一致するか。
 - bat の名前と内容（ビルドの版、出力先）が、リリース手順書とアーキテクチャ設計のディレクトリ構成と一致するか。
 - `kintone-app\` の資料のファイル名が、アーキテクチャ設計の説明と一致するか。
+- `.claude\commands\` の手順が、実際のファイル名とフォルダ名と一致するか。例: `run-tests.md` の `doc\03_結合テスト\bats\run-tests.ps1`、`show-tests-result.md` が読む `結果.txt`（`run-tests.ps1` の出力と一致するか）、`copy-output-all.md` の `doc\03_結合テスト\テスト仕様書.xlsx` と `pdf変換\0*\output`。
+- `.claude\commands\` の報告の項目（実行件数、証跡の場所など）が、コマンドの実際の出力と一致するか。
 
 ### 6.4 結合テスト
 
@@ -153,7 +156,7 @@ allowed-tools: PowerShell, Read, Edit, Grep, Glob
 
 ### 7.1 文書ごとのルール
 
-各文書が、次のルールに従っているかを確認します。ルールのパスは、`doc` からの相対パス（`..\rules\`）で書きます。
+各文書が、次のルールに従っているかを確認します。ルールのパスは、作業フォルダ（`.`）からの相対パス（`..\rules\`、実体は `tool\rules\`）で書きます。
 
 | 文書 | 確認するルール |
 |---|---|

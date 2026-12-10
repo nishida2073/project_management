@@ -1,0 +1,11 @@
+appId: jp.co.nttdata_univ.smstokintone
+---
+# 注: 文字までスクロールしてから、その文字が見えることを確かめる。引数は TEXT（期待する文字。正規表現可）
+- scrollUntilVisible:
+    element:
+      text: "${TEXT}"
+    direction: DOWN
+    visibilityPercentage: 50
+    timeout: 60000
+- assertVisible:
+    text: "${TEXT}"

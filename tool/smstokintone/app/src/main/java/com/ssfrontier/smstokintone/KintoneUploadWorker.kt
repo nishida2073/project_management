@@ -62,6 +62,23 @@ class KintoneUploadWorker(appContext: Context, params: WorkerParameters) :
             return@withContext Result.success()
         }
 
+        if (!manual && smsParts.isExtractionFailed() && !config.sendExtractionFailedEnabled) {
+            logStart(
+                sender,
+                body,
+                timestampMillis,
+                smsId,
+                sendTargetName = null,
+                manual = manual,
+                success = false,
+                message = applicationContext.getString(R.string.message_log_send_skipped_extraction_failed),
+                smsParts = smsParts,
+                companyNameConverted = companyNameConverted,
+                isContinuation = resolution.isContinuation
+            )
+            return@withContext Result.success()
+        }
+
         // 送信先ごとに登録。リトライ時の重複は KintoneApi 側で検出
         var shouldRetryAny = false
         for (sendTarget in validSendTargets) {

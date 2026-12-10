@@ -14,13 +14,11 @@ object AppConstants {
 
     /**
      * 送信先フィルタで「未設定（どの送信先にも一致しない）」を表す選択肢のキー。
-     * [SettingsStore.sendTargetFilterOptions]に含まれる。
      */
     const val SEND_TARGET_FILTER_KEY_UNSET = "__filter_key_unset__"
 
     /**
      * kintoneへの送信がレートリミット/サーバーエラー/通信エラーで失敗した際の最大リトライ回数。
-     * [KintoneUploadWorker.shouldRetry]で使用。
      */
     const val KINTONE_UPLOAD_MAX_RETRY_ATTEMPTS = 5
 
@@ -38,7 +36,6 @@ object AppConstants {
 
     /**
      * kintoneへ登録する際の「登録種別」フィールドに設定する値。
-     * 既存レコード検索（[KintoneApi.findExistingRecord]）の条件にも使用される。
      */
     const val REGISTRATION_TYPE_VALUE = "外部ツール"
 }

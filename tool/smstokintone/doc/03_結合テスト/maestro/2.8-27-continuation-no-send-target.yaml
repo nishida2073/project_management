@@ -1,0 +1,48 @@
+# 2.8 自動処理: 引継ぎがあっても送信先がないとき、SMSの送信開始が失敗し、送信完了のログは残らず、引継ぎ内容は残る（テスト仕様書の 2.8 の 27 に対応）
+appId: jp.co.nttdata_univ.smstokintone
+---
+# 前提（フローで設定）: 初期データに送信元 0312345801 の引継ぎ（会社名 test-company、氏名 test-taro）がある。送信先の設定で test-send-target-1 を削除して、「設定を保存」を押す
+# 外部条件: 別端末から SMS を送る。送信元 0312345801、本文は 1 行だけ「single-line-no-company」。待ち時間（下の extendedWaitUntil）に送る。送信先を削除した後に届くよう、JSON の delaySeconds は 120 秒
+- runFlow: setup/setup-import-environment.yaml
+- launchApp
+- tapOn: "送信先の設定"
+- runFlow:
+    file: common/scroll-down-and-assert-text-by-id.yaml
+    env:
+      ID: etSendTargetName
+      INDEX: 0
+      TEXT: "test-send-target-1"
+- runFlow:
+    file: common/scroll-down-and-tap-by-id.yaml
+    env:
+      ID: btnDeleteSendTarget
+      INDEX: 0
+- assertNotVisible: "test-send-target-1"
+- tapOn: "設定を保存"
+- takeScreenshot: 2.8-27-continuation-no-send-target-01
+- runFlow:
+    file: common/scroll-down-and-tap-by-id.yaml
+    env:
+      ID: btnTopOpenLog
+      INDEX: 0
+- takeScreenshot: 2.8-27-continuation-no-send-target-02
+- extendedWaitUntil:
+    visible: "(?s).*single-line-no-company.*"
+    timeout: 300000
+- extendedWaitUntil:
+    visible: '(?s).*\[失敗\]SMSの送信先が存在しません.*'
+    timeout: 60000
+- assertNotVisible: "(?s).*SMSの(登録|更新)に成功しました.*"
+- takeScreenshot: 2.8-27-continuation-no-send-target-03
+- pressKey: Back
+- tapOn: "アプリの設定"
+- runFlow:
+    file: common/scroll-down-and-tap-by-id.yaml
+    env:
+      ID: btnEditContinuationInfo
+      INDEX: 0
+- runFlow:
+    file: common/scroll-down-and-assert-text-by-text.yaml
+    env:
+      TEXT: ".*0312345801.*"
+- takeScreenshot: 2.8-27-continuation-no-send-target-04
