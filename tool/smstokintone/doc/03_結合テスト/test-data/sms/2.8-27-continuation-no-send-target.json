@@ -3,7 +3,6 @@
     "address": "0312345801",
     "body": "single-line-no-company",
     "receive": true,
-    "delayed": true,
-    "delaySeconds": 120
+    "delayed": true
   }
 ]

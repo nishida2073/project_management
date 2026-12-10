@@ -19,28 +19,7 @@
     "logMatchToleranceSeconds": 15,
     "logBodyExcerptLength": 100
   },
-  "sendTargetConfig": [
-    {
-      "sendTargetName": "test-send-target-1",
-      "companyName": "",
-      "keywords": [
-        "test-company"
-      ],
-      "subdomain": "f3fckor0y4vh",
-      "loginName": "user01",
-      "loginPassword": "abcd1234",
-      "appId": "28",
-      "fieldType": "registration_type",
-      "fieldDatetime": "receive_datetime",
-      "fieldSender": "sender",
-      "fieldCompanyName": "company_name",
-      "fieldUserName": "user_name",
-      "fieldBody": "body",
-      "fieldHistory": "history",
-      "updateToleranceMode": "SAME_DATE",
-      "updateToleranceHours": 5
-    }
-  ],
+  "sendTargetConfig": [],
   "continuationInfoConfig": [
     {
       "senderAddress": "test-sender-a",
