@@ -35,7 +35,7 @@
     {
       "action": "typeAt",
       "part": "実行（一括実行）/スペーステンプレートID",
-      "value": "3"
+      "value": "4"
     },
     {
       "action": "keysAt",
