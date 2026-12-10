@@ -13,7 +13,7 @@ shot log-01.png
 click 152 52
 click 40 79
 shot settings-common-01.png
-# 3.6 環境設定（グループ別）: ヘッダー・認証情報
+# 3.6 環境設定（グループ別）: ヘッダー・接続情報
 click 107 79
 shot settings-group-01.png
 # 3.6 環境設定（グループ別）: ファイル管理・パッケージ作成
