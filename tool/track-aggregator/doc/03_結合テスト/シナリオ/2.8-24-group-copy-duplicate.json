@@ -39,7 +39,7 @@
     {
       "action": "expectMessage",
       "window": "グループのコピー作成",
-      "contains": "既に存在します。"
+      "contains": "「{{client}}」は既に存在します。"
     },
     {
       "action": "shot"
