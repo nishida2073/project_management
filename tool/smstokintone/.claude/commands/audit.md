@@ -201,7 +201,7 @@ allowed-tools: PowerShell, Read, Edit, Grep, Glob
 
 | 項目 | 内容 |
 |---|---|
-| 出力先 | `doc\reports\`（無ければ作成する） |
+| 出力先 | `reports\`（作業フォルダの直下。無ければ作成する） |
 | ファイル名 | `audit_yyyyMMdd_HHmmss.csv`（実行日時） |
 | 形式 | UTF-8（BOM 付き） |
 | 列 | No、区分、ファイル名、行、内容、提案する修正、状態（この順） |

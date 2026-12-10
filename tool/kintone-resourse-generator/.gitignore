@@ -5,4 +5,4 @@ config
 work
 test
 *.exe
-clients/set-kintone.bat
+reports
