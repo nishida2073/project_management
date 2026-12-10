@@ -25,6 +25,11 @@ if errorlevel 1 (
     echo NG: run-list をコピーできません
     exit /b 1
 )
+copy /y "%TEST%\test-data\template\base\クラススペース.xlsx" "%KA%\template\base\クラススペース.xlsx" >nul
+if errorlevel 1 (
+    echo NG: クラススペース.xlsx をコピーできません
+    exit /b 1
+)
 if exist "%KA%\download" rmdir /s /q "%KA%\download"
 if exist "%KA%\config" rmdir /s /q "%KA%\config"
 if exist "%KA%\checked" rmdir /s /q "%KA%\checked"
