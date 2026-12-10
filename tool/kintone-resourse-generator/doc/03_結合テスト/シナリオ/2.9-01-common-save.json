@@ -16,7 +16,7 @@
     },
     {
       "action": "clickAt",
-      "part": "実行/共通タブ"
+      "part": "環境設定/共通タブ"
     },
     {
       "action": "wait",

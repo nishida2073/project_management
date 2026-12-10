@@ -16,7 +16,7 @@
     },
     {
       "action": "clickAt",
-      "part": "実行/グループ別タブ"
+      "part": "環境設定/グループ別タブ"
     },
     {
       "action": "wait",
