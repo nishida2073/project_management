@@ -328,54 +328,6 @@ function Read-SurveyGridData {
     Read-GridData -ContentPanel $script:surveyContentPanel -Columns $surveySheetDef.Columns
 }
 
-function Read-SurveyExcelData {
-    param([string]$GroupName)
-
-    $xlsxPath = Get-GroupXlsxPath $GroupName
-
-    try {
-        $surveyTransformer = {
-            param($Rows)
-            $convertedRows = @()
-            foreach ($row in $Rows) {
-                $newObj = [ordered]@{ No = @($convertedRows).Count + 1 }
-                foreach ($col in $surveySheetDef.Columns | Where-Object { $_.Property }) {
-                    $value = $row."$($col.Label)"
-                    if ($col.IsBool -and $value -is [bool]) {
-                        $value = if ($value) { "TRUE" } else { "FALSE" }
-                    }
-                    $newObj[$col.Property] = $value
-                }
-                $convertedRows += [PSCustomObject]$newObj
-            }
-            @($convertedRows)
-        }
-
-        $script:surveyRows = Read-ExcelData `
-            -ExcelPath $xlsxPath `
-            -SheetName $surveySheetDef.SheetName `
-            -DataTransformer $surveyTransformer
-        Update-SurveyGrid
-    }
-    catch {
-        [System.Windows.Forms.MessageBox]::Show("アンケート読込に失敗しました: $_", "エラー", [System.Windows.Forms.MessageBoxButtons]::OK, [System.Windows.Forms.MessageBoxIcon]::Error)
-        return 1
-    }
-}
-
-function Save-SurveyToExcel {
-    $groupName = Get-ComboBoxValue -SelectedItem $settingsMasterTop.Controls["GroupTarget"].SelectedItem
-    $xlsxPath = Get-GroupXlsxPath $groupName
-    try {
-        $rowsFromUI = @(Read-SurveyGridData)
-        Save-DataToExcel -ExcelPath $xlsxPath -SheetDef $surveySheetDef -Datas $rowsFromUI
-    }
-    catch {
-        [System.Windows.Forms.MessageBox]::Show("保存に失敗しました: $_", "エラー", [System.Windows.Forms.MessageBoxButtons]::OK, [System.Windows.Forms.MessageBoxIcon]::Error)
-        return 1
-    }
-}
-
 function Update-TestGrid {
     $panels = New-Grid -GroupBox $grpTestEdit -RowDatas ([ref]$script:testRows) -OnDelete {
         $deleteRowNo = $this.Tag
@@ -403,41 +355,6 @@ function Update-TestGrid {
 
 function Read-TestGridData {
     Read-GridData -ContentPanel $script:testContentPanel -Columns $testSheetDef.Columns
-}
-
-function Read-TestExcelData {
-    param([string]$GroupName)
-
-    $xlsxPath = Get-GroupXlsxPath $GroupName
-
-    try {
-        $testTransformer = {
-            param($Rows)
-            $convertedRows = @()
-            foreach ($row in $Rows) {
-                $newObj = [ordered]@{ No = @($convertedRows).Count + 1 }
-                foreach ($col in $testSheetDef.Columns | Where-Object { $_.Property }) {
-                    $value = $row."$($col.Label)"
-                    if ($col.IsBool -and $value -is [bool]) {
-                        $value = if ($value) { "TRUE" } else { "FALSE" }
-                    }
-                    $newObj[$col.Property] = $value
-                }
-                $convertedRows += [PSCustomObject]$newObj
-            }
-            @($convertedRows)
-        }
-
-        $script:testRows = Read-ExcelData `
-            -ExcelPath $xlsxPath `
-            -SheetName $testSheetDef.SheetName `
-            -DataTransformer $testTransformer
-        Update-TestGrid
-    }
-    catch {
-        [System.Windows.Forms.MessageBox]::Show("テスト読込に失敗しました: $_", "エラー", [System.Windows.Forms.MessageBoxButtons]::OK, [System.Windows.Forms.MessageBoxIcon]::Error)
-        return 1
-    }
 }
 
 function Save-MasterToExcel {
@@ -523,19 +440,6 @@ function Read-MasterExcelData {
     }
     catch {
         [System.Windows.Forms.MessageBox]::Show("読込に失敗しました: $_", "エラー", [System.Windows.Forms.MessageBoxButtons]::OK, [System.Windows.Forms.MessageBoxIcon]::Error)
-        return 1
-    }
-}
-
-function Save-TestToExcel {
-    $groupName = Get-ComboBoxValue -SelectedItem $settingsMasterTop.Controls["GroupTarget"].SelectedItem
-    $xlsxPath = Get-GroupXlsxPath $groupName
-    try {
-        $rowsFromUI = @(Read-TestGridData)
-        Save-DataToExcel -ExcelPath $xlsxPath -SheetDef $testSheetDef -Datas $rowsFromUI
-    }
-    catch {
-        [System.Windows.Forms.MessageBox]::Show("保存に失敗しました: $_", "エラー", [System.Windows.Forms.MessageBoxButtons]::OK, [System.Windows.Forms.MessageBoxIcon]::Error)
         return 1
     }
 }
