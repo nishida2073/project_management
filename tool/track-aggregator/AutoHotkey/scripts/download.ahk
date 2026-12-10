@@ -48,10 +48,10 @@ Sleep 300
 
 A_Clipboard := dir
 Send "^v"
-Sleep 300
+Sleep 500
 Send "{Enter}"
 
-Sleep 300
+Sleep 1000
 Send "!s"
 
 Sleep 1000
