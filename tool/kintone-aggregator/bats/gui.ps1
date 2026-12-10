@@ -408,6 +408,7 @@ function Read-ScheduleExcelData {
     }
     catch {
         [System.Windows.Forms.MessageBox]::Show("スケジュール読込に失敗しました: $_", "エラー", [System.Windows.Forms.MessageBoxButtons]::OK, [System.Windows.Forms.MessageBoxIcon]::Error)
+        return 1
     }
 }
 
@@ -420,6 +421,7 @@ function Save-ScheduleToExcel {
     }
     catch {
         [System.Windows.Forms.MessageBox]::Show("保存に失敗しました: $_", "エラー", [System.Windows.Forms.MessageBoxButtons]::OK, [System.Windows.Forms.MessageBoxIcon]::Error)
+        return 1
     }
 }
 

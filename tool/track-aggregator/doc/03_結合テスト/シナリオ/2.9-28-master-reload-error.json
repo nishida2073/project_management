@@ -1,0 +1,61 @@
+{
+  "name": "2.9-28 環境設定（マスター）で再読込すると、Excelファイルを読めない場合は、メッセージが表示され、状態が失敗になる",
+  "kind": "異常系",
+  "vars": {
+    "client": "ok"
+  },
+  "setup": [],
+  "steps": [
+    {
+      "action": "clickAt",
+      "part": "メニュー/環境設定タブ"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "clickAt",
+      "part": "環境設定/マスタータブ"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "selectComboAt",
+      "part": "環境設定（マスター）/対象のグループ",
+      "value": "{{client}}"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "deleteFile",
+      "path": "clients/ok.xlsx"
+    },
+    {
+      "action": "makeDir",
+      "path": "clients/ok.xlsx"
+    },
+    {
+      "action": "clickAt",
+      "part": "環境設定（マスター）/再読込"
+    },
+    {
+      "action": "expectMessage",
+      "window": "エラー",
+      "contains": "読込に失敗しました"
+    },
+    {
+      "action": "expectTextAt",
+      "part": "環境設定（マスター）/状態（再読込）",
+      "pattern": "^失敗$",
+      "timeoutSec": 15
+    },
+    {
+      "action": "shot"
+    }
+  ]
+}

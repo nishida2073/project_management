@@ -359,6 +359,7 @@ function Read-SurveyExcelData {
     }
     catch {
         [System.Windows.Forms.MessageBox]::Show("アンケート読込に失敗しました: $_", "エラー", [System.Windows.Forms.MessageBoxButtons]::OK, [System.Windows.Forms.MessageBoxIcon]::Error)
+        return 1
     }
 }
 
@@ -371,6 +372,7 @@ function Save-SurveyToExcel {
     }
     catch {
         [System.Windows.Forms.MessageBox]::Show("保存に失敗しました: $_", "エラー", [System.Windows.Forms.MessageBoxButtons]::OK, [System.Windows.Forms.MessageBoxIcon]::Error)
+        return 1
     }
 }
 
@@ -434,6 +436,7 @@ function Read-TestExcelData {
     }
     catch {
         [System.Windows.Forms.MessageBox]::Show("テスト読込に失敗しました: $_", "エラー", [System.Windows.Forms.MessageBoxButtons]::OK, [System.Windows.Forms.MessageBoxIcon]::Error)
+        return 1
     }
 }
 
@@ -463,6 +466,7 @@ function Save-MasterToExcel {
     }
     catch {
         [System.Windows.Forms.MessageBox]::Show("保存に失敗しました: $_", "エラー", [System.Windows.Forms.MessageBoxButtons]::OK, [System.Windows.Forms.MessageBoxIcon]::Error)
+        return 1
     }
 }
 
@@ -519,6 +523,7 @@ function Read-MasterExcelData {
     }
     catch {
         [System.Windows.Forms.MessageBox]::Show("読込に失敗しました: $_", "エラー", [System.Windows.Forms.MessageBoxButtons]::OK, [System.Windows.Forms.MessageBoxIcon]::Error)
+        return 1
     }
 }
 
@@ -531,6 +536,7 @@ function Save-TestToExcel {
     }
     catch {
         [System.Windows.Forms.MessageBox]::Show("保存に失敗しました: $_", "エラー", [System.Windows.Forms.MessageBoxButtons]::OK, [System.Windows.Forms.MessageBoxIcon]::Error)
+        return 1
     }
 }
 
