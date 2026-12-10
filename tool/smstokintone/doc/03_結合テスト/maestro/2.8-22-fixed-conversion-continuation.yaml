@@ -55,6 +55,10 @@ appId: jp.co.nttdata_univ.smstokintone
 - runFlow:
     file: common/refresh-log-until-visible.yaml
     env:
+      TEXT: "(?s).*single-line-no-company.*"
+- runFlow:
+    file: common/refresh-log-until-visible.yaml
+    env:
       TEXT: "(?s).*SMSの更新に成功しました.*"
 - longPressOn: "(?s).*SMSの更新に成功しました.*"
 - runFlow:
