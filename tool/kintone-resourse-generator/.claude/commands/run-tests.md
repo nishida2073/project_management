@@ -27,7 +27,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "doc\03_結合テスト\bats
 
 1. 実行したシナリオの件数と、成功・失敗の件数。
 2. 失敗したシナリオ名と、そのエラー内容。
-3. 証跡（clients・logs・output）の場所。
+3. 証跡（`doc\03_結合テスト\エビデンス\<実行フォルダ>\<シナリオ名>\` の clients・download・logs・config・checked・screenshots）の場所。
 
 ## 注意
 
