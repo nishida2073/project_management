@@ -19,7 +19,7 @@ $scriptDir = Join-Path $rootPath "bats"
 
 $libraryDir = Join-Path $scriptDir "library"
 Get-ChildItem -Path $libraryDir -Filter *.ps1 -Recurse | ForEach-Object {
-    . $_.FullName
+    . ([scriptblock]::Create([System.IO.File]::ReadAllText($_.FullName)))
 }
 
 $env:GUI_LOG_MODE = "1"
