@@ -65,7 +65,7 @@ for %%F in ("%ClientDataRootDir%\!TargetGroupNameFilter!.xlsx") do (
           "}"
 
     ) else (
-        call "%~dp0message.bat" "?¿½İ’ï¿½t?¿½@?¿½C?¿½?¿½?¿½?¿½?¿½?¿½?¿½Â‚ï¿½?¿½?¿½Ü‚ï¿½?¿½?¿½: !envFile!" "Red"
+        call "%~dp0message.bat" "ŠÂ‹«İ’èƒtƒ@ƒCƒ‹‚ªŒ©‚Â‚©‚è‚Ü‚¹‚ñ: !envFile!" "Red"
     )
     call "%~dp0message.bat" "Finished %MyName% [%%~nF]"
 )
