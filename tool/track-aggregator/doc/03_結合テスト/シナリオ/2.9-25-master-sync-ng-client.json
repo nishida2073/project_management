@@ -2,7 +2,7 @@
   "name": "2.9-25 異常なクライアント（ng）で同期実行すると、状態が失敗になる",
   "kind": "異常系",
   "vars": {
-    "client": "ng"
+    "client": "ng2"
   },
   "setup": [],
   "steps": [

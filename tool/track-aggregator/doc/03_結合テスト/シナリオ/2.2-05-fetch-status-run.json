@@ -38,6 +38,11 @@
       "part": "実行（実施結果取得）/状態（取得状況確認）"
     },
     {
+      "action": "expectEditContains",
+      "text": "未取得",
+      "timeoutSec": 60
+    },
+    {
       "action": "shot"
     }
   ]

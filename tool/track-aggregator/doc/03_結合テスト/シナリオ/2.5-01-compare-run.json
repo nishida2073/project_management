@@ -2,7 +2,7 @@
   "name": "2.5-01 経年比較で、対象のグループと比較年を指定して実行すると、状態が成功になり、経年比較の結果が作られる",
   "kind": "正常系",
   "vars": {
-    "client": "ok"
+    "client": "ok-2026"
   },
   "setup": [],
   "steps": [
@@ -26,6 +26,11 @@
       "action": "selectComboAt",
       "part": "実行（経年比較）/対象のグループ",
       "value": "{{client}}"
+    },
+    {
+      "action": "selectComboAt",
+      "part": "実行（経年比較）/表示順",
+      "value": ""
     },
     {
       "action": "typeAt",

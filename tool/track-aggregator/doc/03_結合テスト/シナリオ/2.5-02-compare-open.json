@@ -2,7 +2,7 @@
   "name": "2.5-02 経年比較の実行が終わったあと、開くを押すと、出力先のフォルダが開く",
   "kind": "正常系",
   "vars": {
-    "client": "ok"
+    "client": "ok-2026"
   },
   "setup": [],
   "steps": [
@@ -26,6 +26,11 @@
       "action": "selectComboAt",
       "part": "実行（経年比較）/対象のグループ",
       "value": "{{client}}"
+    },
+    {
+      "action": "selectComboAt",
+      "part": "実行（経年比較）/表示順",
+      "value": ""
     },
     {
       "action": "clickAt",
