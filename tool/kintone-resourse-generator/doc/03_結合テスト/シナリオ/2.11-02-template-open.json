@@ -16,7 +16,7 @@
     },
     {
       "action": "clickAt",
-      "part": "実行/テンプレートタブ"
+      "part": "環境設定/テンプレートタブ"
     },
     {
       "action": "wait",

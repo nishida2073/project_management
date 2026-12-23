@@ -38,7 +38,6 @@ function Create-CourseDatas {
     $PSBoundParameters.Keys | ForEach-Object { Write-Message $PSBoundParameters[$_] -VarName "$_" }
 
     $headerMap = @{
-        '科目番号'   = 'courseNo'
         '科目名'     = 'courseName'
         '開始日'     = 'startDate'
         '終了日'     = 'endDate'

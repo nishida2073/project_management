@@ -19,6 +19,10 @@ if "!TargetGroupNameFilter!"=="" (
     set "TargetGroupNameFilter=*"
 )
 
+set "BaseTargetYear=!TargetYear!"
+set "BaseComparePeriod=!ComparePeriod!"
+set "BaseYearOrder=!YearOrder!"
+set "BasePassScore=!PassScore!"
 set "SCRIPT_PATH=%~dp0collect-year-comparison-result.ps1"
 
 set "OutputTargetDir=%OutputYearComparisonCollectDir%"
@@ -31,6 +35,9 @@ for %%F in ("%ClientDataRootDir%\!TargetGroupNameFilter!.xlsx") do (
     call "%~dp0message.bat" "Start %MyName% [!GroupName!]"
     set "envFile=%ClientDataRootDir%\!GroupName!.bat"
     if exist "!envFile!" (
+        set "ComparePeriod=!BaseComparePeriod!"
+        set "YearOrder=!BaseYearOrder!"
+        set "PassScore=!BasePassScore!"
         call "!envFile!"
 
         set "JOB_FLAG=%TEMP%\%MyName%!GroupName!_.running"
@@ -38,6 +45,7 @@ for %%F in ("%ClientDataRootDir%\!TargetGroupNameFilter!.xlsx") do (
         if exist "!ERROR_FLAG!" del /f /q "!ERROR_FLAG!"
 
         for /f "tokens=1 delims=-" %%X in ("!GroupName!") do set "TargetGroupName=%%X"
+        set "TargetYear=!BaseTargetYear!"
         for /f "tokens=2 delims=-" %%X in ("!GroupName!") do set "TargetYear=%%X"
         start "" /b powershell -NoProfile -ExecutionPolicy Bypass -Command ^
           "New-Item -Path '!JOB_FLAG!' -ItemType File -Force | Out-Null;" ^
@@ -79,7 +87,6 @@ set "ALL_DONE=1"
 for %%F in ("%ClientDataRootDir%\!TargetGroupNameFilter!.xlsx") do (
     set "GroupName=%%~nF"
     set "GroupName=!GroupName:.xlsx=!"
-    for /f "tokens=1 delims=-" %%X in ("!GroupName!") do set "GroupName=%%X"
     set "GroupName=!GroupName:.xlsx=!"
     set "JOB_FLAG=%TEMP%\%MyName%!GroupName!_.running"
     if exist "!JOB_FLAG!" set "ALL_DONE=0"
@@ -95,7 +102,6 @@ set "HAS_ERROR=0"
 for %%F in ("%ClientDataRootDir%\!TargetGroupNameFilter!.xlsx") do (
     set "GroupName=%%~nF"
     set "GroupName=!GroupName:.xlsx=!"
-    for /f "tokens=1 delims=-" %%X in ("!GroupName!") do set "GroupName=%%X"
     set "GroupName=!GroupName:.xlsx=!"
     set "ERROR_FLAG=%TEMP%\%MyName%!GroupName!_.failed"
     if exist "!ERROR_FLAG!" (

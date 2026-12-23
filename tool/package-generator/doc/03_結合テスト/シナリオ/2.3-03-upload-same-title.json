@@ -81,7 +81,7 @@
       "action": "expectLogContains",
       "path": "logs",
       "filter": "upload-kintone-file*.log",
-      "contains": "バックアップしました"
+      "contains": "バックアップファイルを作成しました"
     },
     {
       "action": "expectTextAt",

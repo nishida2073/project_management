@@ -162,6 +162,12 @@
       "absent": true
     },
     {
+      "action": "expectFile",
+      "path": "logs",
+      "filter": "*.log",
+      "exists": false
+    },
+    {
       "action": "shot"
     }
   ]

@@ -11,7 +11,7 @@ Add-Type -AssemblyName System.Drawing
 [System.Windows.Forms.Application]::SetCompatibleTextRenderingDefault($false)
 
 if ($MyInvocation.MyCommand.Path) {
-    $rootPath = Split-Path $scriptDir -Parent
+    $rootPath = Split-Path $PSScriptRoot -Parent
 } else {
     $rootPath = Split-Path ([System.Diagnostics.Process]::GetCurrentProcess().MainModule.FileName)
 }
@@ -19,7 +19,7 @@ $scriptDir = Join-Path $rootPath "bats"
 
 $libraryDir = Join-Path $scriptDir "library"
 Get-ChildItem -Path $libraryDir -Filter *.ps1 -Recurse | ForEach-Object {
-    . $_.FullName
+    . ([scriptblock]::Create([System.IO.File]::ReadAllText($_.FullName)))
 }
 
 $env:GUI_LOG_MODE = "1"
@@ -328,52 +328,6 @@ function Read-SurveyGridData {
     Read-GridData -ContentPanel $script:surveyContentPanel -Columns $surveySheetDef.Columns
 }
 
-function Read-SurveyExcelData {
-    param([string]$GroupName)
-
-    $xlsxPath = Get-GroupXlsxPath $GroupName
-
-    try {
-        $surveyTransformer = {
-            param($Rows)
-            $convertedRows = @()
-            foreach ($row in $Rows) {
-                $newObj = [ordered]@{ No = @($convertedRows).Count + 1 }
-                foreach ($col in $surveySheetDef.Columns | Where-Object { $_.Property }) {
-                    $value = $row."$($col.Label)"
-                    if ($col.IsBool -and $value -is [bool]) {
-                        $value = if ($value) { "TRUE" } else { "FALSE" }
-                    }
-                    $newObj[$col.Property] = $value
-                }
-                $convertedRows += [PSCustomObject]$newObj
-            }
-            @($convertedRows)
-        }
-
-        $script:surveyRows = Read-ExcelData `
-            -ExcelPath $xlsxPath `
-            -SheetName $surveySheetDef.SheetName `
-            -DataTransformer $surveyTransformer
-        Update-SurveyGrid
-    }
-    catch {
-        [System.Windows.Forms.MessageBox]::Show("アンケート読込に失敗しました: $_", "エラー", [System.Windows.Forms.MessageBoxButtons]::OK, [System.Windows.Forms.MessageBoxIcon]::Error)
-    }
-}
-
-function Save-SurveyToExcel {
-    $groupName = Get-ComboBoxValue -SelectedItem $settingsMasterTop.Controls["GroupTarget"].SelectedItem
-    $xlsxPath = Get-GroupXlsxPath $groupName
-    try {
-        $rowsFromUI = @(Read-SurveyGridData)
-        Save-DataToExcel -ExcelPath $xlsxPath -SheetDef $surveySheetDef -Datas $rowsFromUI
-    }
-    catch {
-        [System.Windows.Forms.MessageBox]::Show("保存に失敗しました: $_", "エラー", [System.Windows.Forms.MessageBoxButtons]::OK, [System.Windows.Forms.MessageBoxIcon]::Error)
-    }
-}
-
 function Update-TestGrid {
     $panels = New-Grid -GroupBox $grpTestEdit -RowDatas ([ref]$script:testRows) -OnDelete {
         $deleteRowNo = $this.Tag
@@ -403,40 +357,6 @@ function Read-TestGridData {
     Read-GridData -ContentPanel $script:testContentPanel -Columns $testSheetDef.Columns
 }
 
-function Read-TestExcelData {
-    param([string]$GroupName)
-
-    $xlsxPath = Get-GroupXlsxPath $GroupName
-
-    try {
-        $testTransformer = {
-            param($Rows)
-            $convertedRows = @()
-            foreach ($row in $Rows) {
-                $newObj = [ordered]@{ No = @($convertedRows).Count + 1 }
-                foreach ($col in $testSheetDef.Columns | Where-Object { $_.Property }) {
-                    $value = $row."$($col.Label)"
-                    if ($col.IsBool -and $value -is [bool]) {
-                        $value = if ($value) { "TRUE" } else { "FALSE" }
-                    }
-                    $newObj[$col.Property] = $value
-                }
-                $convertedRows += [PSCustomObject]$newObj
-            }
-            @($convertedRows)
-        }
-
-        $script:testRows = Read-ExcelData `
-            -ExcelPath $xlsxPath `
-            -SheetName $testSheetDef.SheetName `
-            -DataTransformer $testTransformer
-        Update-TestGrid
-    }
-    catch {
-        [System.Windows.Forms.MessageBox]::Show("テスト読込に失敗しました: $_", "エラー", [System.Windows.Forms.MessageBoxButtons]::OK, [System.Windows.Forms.MessageBoxIcon]::Error)
-    }
-}
-
 function Save-MasterToExcel {
     $groupName = Get-ComboBoxValue -SelectedItem $settingsMasterTop.Controls["GroupTarget"].SelectedItem
     $xlsxPath = Get-GroupXlsxPath $groupName
@@ -463,6 +383,7 @@ function Save-MasterToExcel {
     }
     catch {
         [System.Windows.Forms.MessageBox]::Show("保存に失敗しました: $_", "エラー", [System.Windows.Forms.MessageBoxButtons]::OK, [System.Windows.Forms.MessageBoxIcon]::Error)
+        return 1
     }
 }
 
@@ -519,18 +440,7 @@ function Read-MasterExcelData {
     }
     catch {
         [System.Windows.Forms.MessageBox]::Show("読込に失敗しました: $_", "エラー", [System.Windows.Forms.MessageBoxButtons]::OK, [System.Windows.Forms.MessageBoxIcon]::Error)
-    }
-}
-
-function Save-TestToExcel {
-    $groupName = Get-ComboBoxValue -SelectedItem $settingsMasterTop.Controls["GroupTarget"].SelectedItem
-    $xlsxPath = Get-GroupXlsxPath $groupName
-    try {
-        $rowsFromUI = @(Read-TestGridData)
-        Save-DataToExcel -ExcelPath $xlsxPath -SheetDef $testSheetDef -Datas $rowsFromUI
-    }
-    catch {
-        [System.Windows.Forms.MessageBox]::Show("保存に失敗しました: $_", "エラー", [System.Windows.Forms.MessageBoxButtons]::OK, [System.Windows.Forms.MessageBoxIcon]::Error)
+        return 1
     }
 }
 
@@ -710,7 +620,7 @@ $settingsGroups = [ordered]@{
         Label = "グループ別"
         Sections = [ordered]@{
             "AUTH" = @{
-                Label = "認証情報"
+                Label = "接続情報"
                 Vars = [ordered]@{
                     "KintoneSubdomain" = @{ Label = "サブドメイン" }
                     "KintoneLoginName" = @{ Label = "ログイン名" }

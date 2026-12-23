@@ -30,7 +30,7 @@ try {
             $psParams.Keys | ForEach-Object { Write-Message $psParams[$_] -VarName "param:$_" -Type "Info" -ForegroundColor Blue }
 
             if ([string]::IsNullOrWhiteSpace($SpaceId) -or [string]::IsNullOrWhiteSpace($ThreadId)) {
-                throw "SpaceIdまたはThreadIdが未設定のため、スレッド投稿をスキップします。"
+                throw "SpaceIdまたはThreadIdが未設定のため、スレッド投稿できません。"
             }
 
             $pair = "${KintoneLoginName}:${KintonePassword}"

@@ -128,7 +128,7 @@ function Show-GroupNameDialog {
     $dialog.Dispose()
     if (!$result) { return "" }
     if ($Exists -and (& $Exists $result)) {
-        [System.Windows.Forms.MessageBox]::Show("「$result」は既に存在します。", "グループの新規作成", [System.Windows.Forms.MessageBoxButtons]::OK, [System.Windows.Forms.MessageBoxIcon]::Warning) | Out-Null
+        [System.Windows.Forms.MessageBox]::Show("「$result」は既に存在します。", $Title, [System.Windows.Forms.MessageBoxButtons]::OK, [System.Windows.Forms.MessageBoxIcon]::Warning) | Out-Null
         return ""
     }
     return $result
