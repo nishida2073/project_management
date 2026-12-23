@@ -29,7 +29,7 @@
     },
     {
       "action": "typeAt",
-      "part": "環境設定（グループ別）/サブドメイン（認証情報）",
+      "part": "環境設定（グループ別）/サブドメイン（接続情報）",
       "value": "saved-subdomain"
     },
     {
@@ -38,7 +38,7 @@
     },
     {
       "action": "expectTextAt",
-      "part": "環境設定（グループ別）/サブドメイン（認証情報）",
+      "part": "環境設定（グループ別）/サブドメイン（接続情報）",
       "pattern": "^saved-subdomain$",
       "timeoutSec": 15
     },

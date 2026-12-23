@@ -24,7 +24,7 @@ shot settings-common-02.png
 # 3.6 環境設定（共通）: アプリデータ集計の列定義
 wheel 130 400 -200
 shot settings-common-03.png
-# 3.7 環境設定（グループ別）: ヘッダー・認証情報
+# 3.7 環境設定（グループ別）: ヘッダー・接続情報
 click 107 79
 shot settings-group-01.png
 # 3.7 環境設定（グループ別）: 投稿先

@@ -11,7 +11,7 @@ Add-Type -AssemblyName System.Drawing
 [System.Windows.Forms.Application]::SetCompatibleTextRenderingDefault($false)
 
 if ($MyInvocation.MyCommand.Path) {
-    $rootPath = Split-Path $scriptDir -Parent
+    $rootPath = Split-Path $PSScriptRoot -Parent
 } else {
     $rootPath = Split-Path ([System.Diagnostics.Process]::GetCurrentProcess().MainModule.FileName)
 }
@@ -19,7 +19,7 @@ $scriptDir = Join-Path $rootPath "bats"
 
 $libraryDir = Join-Path $scriptDir "library"
 Get-ChildItem -Path $libraryDir -Filter *.ps1 -Recurse | ForEach-Object {
-    . $_.FullName
+    . ([scriptblock]::Create([System.IO.File]::ReadAllText($_.FullName)))
 }
 
 $env:GUI_LOG_MODE = "1"
@@ -503,7 +503,7 @@ $settingsGroups = [ordered]@{
         Label = "グループ別"
         Sections = [ordered]@{
             "KINTONE" = @{
-                Label = "認証情報"
+                Label = "接続情報"
                 Vars = [ordered]@{
                     "KintoneSubdomain"  = @{ Label = "サブドメイン" }
                     "KintoneLoginName"  = @{ Label = "ログイン名" }
