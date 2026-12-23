@@ -3,4 +3,5 @@ output
 *download
 *tmp*
 *.exe
+!AutoHotkey/v2/AutoHotkey.exe
 reports

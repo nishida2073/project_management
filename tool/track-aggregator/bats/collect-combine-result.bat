@@ -19,6 +19,7 @@ if "!TargetGroupNameFilter!"=="" (
     set "TargetGroupNameFilter=*"
 )
 
+set "BasePassScore=!PassScore!"
 set "SCRIPT_PATH=%~dp0collect-combine-result.ps1"
 
 set "OutputTargetDir=%OutputCombineCollectDir%"
@@ -31,6 +32,7 @@ for %%F in ("%ClientDataRootDir%\!TargetGroupNameFilter!.xlsx") do (
 
     set "envFile=%ClientDataRootDir%\%%~nF.bat"
     if exist "!envFile!" (
+        set "PassScore=!BasePassScore!"
         call "!envFile!"
 
         set "JOB_FLAG=%TEMP%\%MyName%%%~nF_.running"
