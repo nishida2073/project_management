@@ -21,7 +21,7 @@ shot log-01.png
 click 155 52
 click 45 79
 shot settings-common-01.png
-# 3.8 環境設定（グループ別）: 上部（対象のグループ、認証情報、投稿先）
+# 3.8 環境設定（グループ別）: 上部（対象のグループ、接続情報、投稿先）
 click 107 79
 shot settings-group-01.png
 # 3.8 環境設定（グループ別）: 途中（投稿先）

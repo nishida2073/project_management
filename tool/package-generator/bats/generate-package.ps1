@@ -21,6 +21,16 @@ Get-ChildItem -Path $libraryDir -Filter *.ps1 -Recurse | ForEach-Object {
     . $_.FullName
 }
 
+function Test-NameMatchesPatterns {
+    param([string]$Name, [string[]]$Patterns)
+    foreach ($pattern in $Patterns) {
+        if ($Name -like $pattern) {
+            return $true
+        }
+    }
+    return $false
+}
+
 Remove-Item $WorkPath -Recurse -Force -ErrorAction SilentlyContinue
 New-Item $WorkPath -ItemType Directory | Out-Null
 New-Item $OutputPath -ItemType Directory -Force | Out-Null

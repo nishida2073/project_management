@@ -2,7 +2,7 @@
   "name": "2.5-03 経年比較で、比較する年の元データがない状態で実行すると、成功になり、結果ファイルが作られる",
   "kind": "正常系",
   "vars": {
-    "client": "ok"
+    "client": "ok-2026"
   },
   "setup": [],
   "steps": [
@@ -28,8 +28,13 @@
       "value": "{{client}}"
     },
     {
+      "action": "selectComboAt",
+      "part": "実行（経年比較）/表示順",
+      "value": ""
+    },
+    {
       "action": "deleteFile",
-      "path": "clients/{{client}}-2025.xlsx"
+      "path": "clients/ok-2025.xlsx"
     },
     {
       "action": "typeAt",
